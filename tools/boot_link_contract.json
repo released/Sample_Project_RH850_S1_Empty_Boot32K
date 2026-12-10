@@ -1,0 +1,33 @@
+{
+  "code_origin": 1024,
+  "symbols": [
+    "_Device_BootIrqMaskAll",
+    "_Device_FlashErase",
+    "_Device_FlashInit",
+    "_Device_FlashLastStatus",
+    "_Device_FlashRead",
+    "_Device_FlashWritePage",
+    "_Device_InstructionSync",
+    "_Device_IrqRestore",
+    "_Device_IrqSave",
+    "_Device_JumpAsm",
+    "_Device_ReadPrepare",
+    "_Device_ReadRawRam",
+    "_Device_ReadRomSize",
+    "_Device_ReadRomStart",
+    "_Device_ReturnToBoot",
+    "_Device_RunApplication",
+    "_Device_TickIsr",
+    "_INT_Vectors",
+    "_RH850_software_reset",
+    "_UserImage_UpdateActive",
+    "_UserImage_ValidateApplication",
+    "__reset_vector",
+    "__start",
+    "_get_tick"
+  ],
+  "irq": {
+    "84": "_Device_TimerIsr"
+  },
+  "vector_entries": 128
+}
