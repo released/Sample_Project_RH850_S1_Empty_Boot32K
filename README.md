@@ -50,6 +50,7 @@
 
 - Boot 的 128-entry table 位於 `0x200`，一般程式起點為 `0x400`，OSTM0 使用 channel 84。
 - App 保留完整 512-entry table，entry／EBASE／INTBP 對應所選分區。
+- 1 MiB Code Flash 共 38 個擦除 block。
 - 前 64 KiB 採 8 KiB 擦除 block，後續採 32 KiB。每個寫入 page 為 256 bytes。
 - Boot Flash API 拒絕 Boot 位址、未對齊及超出範圍的擦寫。
 - App 不連結 FCL 擦寫驅動。

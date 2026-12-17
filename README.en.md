@@ -50,6 +50,7 @@ The external crystal is 16 MHz, CPU clock is 120 MHz, and the paired Boot reserv
 
 - Boot has a 128-entry table at `0x200`; general code starts at `0x400`. OSTM0 uses channel 84.
 - App retains its full 512-entry table and uses the selected partition's entry/EBASE/INTBP.
+- The 1 MiB Code Flash contains 38 erase blocks.
 - The first 64 KiB uses 8 KiB erase blocks; subsequent blocks are 32 KiB. Page writes use 256 bytes.
 - Boot Flash APIs reject Boot addresses, invalid alignment and out-of-range requests.
 - App does not link the FCL erase/program driver.

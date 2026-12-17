@@ -19,6 +19,12 @@ $flash=Value DEVICE_CODE_FLASH_SIZE
 $count=if($app){Value DEVICE_APP_IRQ_ENTRIES}else{Value DEVICE_BOOT_IRQ_ENTRIES}
 if((Value DEVICE_BOOT_IRQ_ENTRIES) -ne 128 -or (Value DEVICE_APP_IRQ_ENTRIES) -ne 512){throw 'Selected Boot/App IRQ table contract requires128/512 entries.'}
 if($boot -notin @(0x4000,0x8000,0x10000,0x20000) -or $flash -ne 0x100000) {throw 'Unsupported S1 Boot partition or Code Flash geometry.'}
+# Bind the independently selected S1 capacity to the adapter's mixed erase geometry.
+$geometry=[IO.File]::ReadAllText((Join-Path $root 'hal/flash/flash_geometry.h'))
+$blocks=[regex]::Match($geometry,'(?m)^#define\s+DEVICE_FLASH_BLOCK_COUNT\s+\((\d+)UL\)\s*$')
+if(!$blocks.Success -or [uint32]$blocks.Groups[1].Value -ne (8+($flash-0x10000)/0x8000)) {
+    throw 'Flash block count does not match the selected Code Flash capacity.'
+}
 foreach($setting in @{DEVICE_APP_EBASE_OFFSET=0x200;DEVICE_APP_INTBP_OFFSET=0x400;DEVICE_APP_CODE_OFFSET=0x1000;DEVICE_FLASH_PAGE_SIZE=256}.GetEnumerator()) {
     if((Value $setting.Key) -ne $setting.Value) {throw ('Changing '+$setting.Key+' requires a coordinated image/startup contract change.')}
 }

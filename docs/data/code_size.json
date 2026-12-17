@@ -117,9 +117,9 @@
   "additional_cookie_reservation_bytes": 16,
   "inputs": {
     "map": "DefaultBuild/Sample_Project_RH850_S1_Empty_Boot32K.map",
-    "map_sha256": "e4659fe30be213234e9f0d7f6f89f934721724ab30f170d4a8e77fb32b33abe8",
+    "map_sha256": "798643696b71f6ae42c82a943583b7c8ffcd8ef9f238ecc55a8835951b5810fc",
     "srecord": "DefaultBuild/Sample_Project_RH850_S1_Empty_Boot32K.mot",
-    "srecord_sha256": "04ef9376f436fb05206ffa93d617431ad67710f928f7a1721657552f916c1c9e",
+    "srecord_sha256": "0fd3fbfc576c864e099e1c88f15b405efdf830fd5144a1ed71373c575953ef3c",
     "image_summary_sha256": "c9ccb39f1001293fb21a5f558f01ee04574a98f89e226179e5b560cbffd879fd"
   },
   "basis": "ROM categories use actual S-record bytes and map section/module ranges. Gaps complete the occupied address span. RAM allocations are separate; rounded percentage totals may differ slightly from100%.",
